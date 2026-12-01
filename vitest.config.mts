@@ -25,5 +25,23 @@ export default defineConfig({
     exclude: ['e2e/**', 'node_modules/**', '.next/**'],
     css: false,
     restoreMocks: true,
+    coverage: {
+      provider: 'v8',
+      reporter: ['text-summary', 'text', 'html', 'lcov'],
+      reportsDirectory: './coverage',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: [
+        'src/**/*.test.{ts,tsx}',
+        'src/**/*.d.ts',
+        // Generado desde docs/openapi.json (npm run api:types).
+        'src/lib/api/routes.generated.ts',
+      ],
+      thresholds: {
+        lines: 80,
+        statements: 80,
+        functions: 80,
+        branches: 80,
+      },
+    },
   },
 });

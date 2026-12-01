@@ -29,7 +29,14 @@ jobs:
       - run: npm run typecheck
       - name: Contrato de la API al día
         run: npm run api:check
-      - run: npm test
+      - name: Pruebas unitarias con cobertura (umbral 80 %)
+        run: npm run test:cov
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 7
       - name: Auditoría de dependencias (altas y críticas)
         run: npm audit --audit-level=high
       - run: npm run build

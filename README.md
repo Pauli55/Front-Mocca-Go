@@ -30,7 +30,7 @@ API_URL=http://127.0.0.1:4010/api/v1
 ```
 Después `npm run dev` y abre `http://localhost:3001` (no uses la IP de red en desarrollo).
 
-Calidad: `npm run lint`, `typecheck`, `format:check`, `test`, `api:check`, `build` + `check:bundle`, y `npm run e2e` (antes, `npx playwright install chromium`).
+Calidad: `npm run lint`, `typecheck`, `format:check`, `test`, `test:cov` (cobertura con umbral del 80 %; reporte HTML en `coverage/index.html`), `api:check`, `build` + `check:bundle`, y `npm run e2e` (antes, `npx playwright install chromium`).
 
 ## Estado
 Incremento 001 (base, login/registro y rutas por rol): implementado, **en revisión**. Pendiente la verificación contra el back real (T-24). Ver `docs/commits/001.md`.
