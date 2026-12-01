@@ -16,7 +16,7 @@ Plantillas en `specs/_templates/`.
 
 | N.º | Nombre | Estado |
 |---|---|---|
-| 001 | Base, login/registro y rutas por rol | spec en borrador |
+| 001 | Base, login/registro y rutas por rol | en revisión (T-01 a T-26 hechas) |
 | 002 | Menú y carrito | pendiente |
 | 003 | Pedido, pago y seguimiento en vivo | pendiente |
 | 004 | Cocina | pendiente |
