@@ -17,6 +17,10 @@ jobs:
     name: Formato, lint, tipos, pruebas y build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # El build la necesita (src/lib/server/env.ts) y check:bundle verifica
+      # que su valor no termine en el JS del navegador. Apunta al mock; no hay secretos.
+      API_URL: http://127.0.0.1:4010/api/v1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,8 +46,6 @@ jobs:
       - run: npm run build
       - name: Sin configuración del servidor en el cliente
         run: npm run check:bundle
-        env:
-          API_URL: http://127.0.0.1:4010/api/v1
 
   e2e:
     name: E2E (Playwright)
