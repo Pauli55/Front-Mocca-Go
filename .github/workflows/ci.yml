@@ -22,7 +22,7 @@ jobs:
       # que su valor no termine en el JS del navegador. Apunta al mock; no hay secretos.
       API_URL: http://127.0.0.1:4010/api/v1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -53,7 +53,7 @@ jobs:
     timeout-minutes: 25
     needs: checks
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
